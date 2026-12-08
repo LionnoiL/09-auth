@@ -33,6 +33,20 @@ const applyCookies = (response: NextResponse, cookies: SetCookie[]) => {
   return response;
 };
 
+const buildRequestHeaders = (request: NextRequest, cookies: SetCookie[]) => {
+  const cookieMap = new Map(
+    request.cookies.getAll().map(({ name, value }) => [name, value]),
+  );
+  cookies.forEach(({ name, value }) => cookieMap.set(name, value ?? ""));
+
+  const headers = new Headers(request.headers);
+  headers.set(
+    "cookie",
+    Array.from(cookieMap, ([name, value]) => `${name}=${value}`).join("; "),
+  );
+  return headers;
+};
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPrivateRoute = matchesRoute(pathname, privateRoutes);
@@ -43,7 +57,7 @@ export async function proxy(request: NextRequest) {
 
   if (accessToken) {
     if (isPublicRoute) {
-      return NextResponse.redirect(new URL("/profile", request.url));
+      return NextResponse.redirect(new URL("/", request.url));
     }
     return NextResponse.next();
   }
@@ -54,17 +68,15 @@ export async function proxy(request: NextRequest) {
     if (refreshedCookies.length > 0) {
       if (isPublicRoute) {
         return applyCookies(
-          NextResponse.redirect(new URL("/profile", request.url)),
+          NextResponse.redirect(new URL("/", request.url)),
           refreshedCookies,
         );
       }
 
-      refreshedCookies.forEach(({ name, value }) => {
-        request.cookies.set(name, value ?? "");
-      });
-
       return applyCookies(
-        NextResponse.next({ request: { headers: request.headers } }),
+        NextResponse.next({
+          request: { headers: buildRequestHeaders(request, refreshedCookies) },
+        }),
         refreshedCookies,
       );
     }
