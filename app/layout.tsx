@@ -6,6 +6,7 @@ import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
 import AntdRegistry from "@/components/AntdRegistry/AntdRegistry";
+import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import { BASE_URL } from "@/constants";
 
 const roboto = Roboto({
@@ -44,10 +45,12 @@ export default function RootLayout({
         <Suspense>
           <AntdRegistry>
             <TanStackProvider>
-              <Header />
-              {children}
-              <Footer />
-              <div id="modal-root"></div>
+              <AuthProvider>
+                <Header />
+                {children}
+                <Footer />
+                <div id="modal-root"></div>
+              </AuthProvider>
             </TanStackProvider>
           </AntdRegistry>
         </Suspense>
