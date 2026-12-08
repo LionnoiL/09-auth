@@ -8,4 +8,4 @@ export const TAGS = [
 
 export const QUERY_KEY_NOTES = "notes";
 
-export const BASE_URL = "https://08-zustand-six-mauve.vercel.app/";
+export const BASE_URL = "https://09-auth-virid-two.vercel.app/";
