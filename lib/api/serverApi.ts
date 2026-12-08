@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import type { Note, NotesResponse } from "@/types/note";
+import type { User } from "@/types/user";
 import { api } from "./api";
 
 const getCookieHeader = async () => {
@@ -39,4 +40,11 @@ export const checkSession = async () => {
   return api.get<CheckSessionResponse>("/auth/session", {
     headers: await getCookieHeader(),
   });
+};
+
+export const getMe = async (): Promise<User> => {
+  const { data } = await api.get<User>("/users/me", {
+    headers: await getCookieHeader(),
+  });
+  return data;
 };
