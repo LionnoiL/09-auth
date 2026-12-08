@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useDebounce } from "use-debounce";
 import Link from "next/link";
 
-import { fetchNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/clientApi";
 import { QUERY_KEY_NOTES } from "@/constants";
 
 interface NotesClientProps {

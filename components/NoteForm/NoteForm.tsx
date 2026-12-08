@@ -7,7 +7,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ChangeEvent } from "react";
 import type { CreateNoteFormValues, Note, TagsType } from "@/types/note";
 import { QUERY_KEY_NOTES } from "@/constants";
-import { createNote } from "@/lib/api";
+import { createNote } from "@/lib/api/clientApi";
 import { useNoteStore } from "@/lib/store/noteStore";
 
 const NoteForm = () => {

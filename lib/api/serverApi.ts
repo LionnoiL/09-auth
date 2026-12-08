@@ -1,0 +1,32 @@
+import { cookies } from "next/headers";
+import type { Note, NotesResponse } from "@/types/note";
+import { api } from "./api";
+
+const getCookieHeader = async () => {
+  const cookieStore = await cookies();
+  return { Cookie: cookieStore.toString() };
+};
+
+export const fetchNotes = async (
+  search: string,
+  page: number,
+  tag?: string,
+): Promise<NotesResponse> => {
+  const { data } = await api.get<NotesResponse>("/notes", {
+    params: {
+      search,
+      page,
+      perPage: 12,
+      tag: tag && tag.toLowerCase() !== "all" ? tag : undefined,
+    },
+    headers: await getCookieHeader(),
+  });
+  return data;
+};
+
+export const fetchNoteById = async (noteId: Note["id"]): Promise<Note> => {
+  const { data } = await api.get<Note>(`/notes/${noteId}`, {
+    headers: await getCookieHeader(),
+  });
+  return data;
+};

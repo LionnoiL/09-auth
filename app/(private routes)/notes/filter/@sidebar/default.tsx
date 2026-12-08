@@ -1,10 +1,8 @@
 import Link from "next/link";
 import css from "./SidebarNotes.module.css";
-import { fetchTags } from "@/lib/api";
+import { TAGS } from "@/constants";
 
-export default async function SidebarNotes() {
-  const tags = await fetchTags();
-
+export default function SidebarNotes() {
   return (
     <ul className={css.menuList}>
       <li className={css.menuItem}>
@@ -12,7 +10,7 @@ export default async function SidebarNotes() {
           All
         </Link>
       </li>
-      {tags.map((tag) => (
+      {TAGS.map((tag) => (
         <li key={tag} className={css.menuItem}>
           <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
             {tag}
