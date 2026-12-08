@@ -30,3 +30,13 @@ export const fetchNoteById = async (noteId: Note["id"]): Promise<Note> => {
   });
   return data;
 };
+
+interface CheckSessionResponse {
+  success: boolean;
+}
+
+export const checkSession = async () => {
+  return api.get<CheckSessionResponse>("/auth/session", {
+    headers: await getCookieHeader(),
+  });
+};
